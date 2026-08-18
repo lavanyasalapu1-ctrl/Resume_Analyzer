@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Case File — AI Resume Analyzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="paper-texture"></div>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="wordmark">
+      <span class="wordmark-mark">RC</span>
+      <div class="wordmark-text">
+        <span class="wordmark-title">Resume Case File</span>
+        <span class="wordmark-sub">AI Career Resume Coach</span>
+      </div>
+    </div>
+    <div class="masthead-meta" id="masthead-meta">Dossier not yet opened</div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- STEP 1: STUDENT INTAKE -->
+  <section class="screen active" id="screen-intake">
+    <div class="intake-grid">
+      <div class="intake-intro">
+        <p class="eyebrow">Step 1 — Intake Form</p>
+        <h1>Before we open your file,<br>tell us where you're headed.</h1>
+        <p class="intro-copy">A resume isn't good or bad in a vacuum — it's judged against a target.
+        The same page can be a strong fit for a Frontend Intern role and a poor fit for a Data
+        Analyst role. Fill in your goal so the review is judged against <em>your</em> target, not a generic checklist.</p>
+      </div>
+
+      <form class="intake-form" id="intake-form">
+        <div class="field-row">
+          <label class="field">
+            <span>Full name</span>
+            <input type="text" name="name" required placeholder="Ananya Rao">
+          </label>
+          <label class="field">
+            <span>Current year</span>
+            <select name="current_year" required>
+              <option value="">Select</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>Final Year</option>
+              <option>Graduate</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Current education / institution</span>
+            <input type="text" name="education" required placeholder="B.Tech, IIT Hyderabad">
+          </label>
+          <label class="field">
+            <span>Degree / course</span>
+            <input type="text" name="degree" required placeholder="Computer Science">
+          </label>
+        </div>
+
+        <div class="field-divider"><span>Your goal</span></div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Target job role</span>
+            <input type="text" name="target_role" required placeholder="Frontend Developer Intern">
+          </label>
+          <label class="field">
+            <span>Target industry</span>
+            <input type="text" name="target_industry" placeholder="Consumer Tech / SaaS">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Career goal — in one or two sentences</span>
+          <textarea name="career_goal" rows="2" placeholder="Land a frontend internship this summer, then convert to a full-time offer."></textarea>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Experience level</span>
+            <select name="experience_level" required>
+              <option value="">Select</option>
+              <option>No experience yet</option>
+              <option>1 internship</option>
+              <option>2+ internships</option>
+              <option>Full-time experience</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Preferred job type</span>
+            <select name="preferred_job_type">
+              <option value="">Select</option>
+              <option>Internship</option>
+              <option>Full-time</option>
+              <option>Either</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>What are you looking for right now?</span>
+          <select name="looking_for" required>
+            <option value="">Select</option>
+            <option>Internship</option>
+            <option>Job</option>
+            <option>Higher studies</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Skills you most want to highlight (optional)</span>
+          <input type="text" name="skills_to_highlight" placeholder="React, Python, SQL">
+        </label>
+
+        <button type="submit" class="btn-primary">Continue to upload →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- STEP 2: UPLOAD -->
+  <section class="screen" id="screen-upload">
+    <div class="upload-wrap">
+      <p class="eyebrow">Step 2 — Evidence</p>
+      <h1>Upload the resume you want reviewed.</h1>
+      <p class="intro-copy">PDF only. We read the text, run the analysis, and the file is discarded
+      immediately after — nothing is stored. See our <button type="button" class="link-btn" id="privacy-link">data handling policy</button>.</p>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="file-input" accept="application/pdf" hidden>
+        <div class="dropzone-icon">📄</div>
+        <p class="dropzone-title">Drop your resume PDF here</p>
+        <p class="dropzone-sub">or click to browse — max 8MB</p>
+        <p class="dropzone-file" id="dropzone-file"></p>
+      </div>
+
+      <div class="upload-actions">
+        <button type="button" class="btn-ghost" id="back-to-intake">← Back</button>
+        <button type="button" class="btn-primary" id="submit-analysis" disabled>Open the case file →</button>
+      </div>
+
+      <p class="error-msg" id="upload-error"></p>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section class="screen" id="screen-loading">
+    <div class="loading-wrap">
+      <div class="stamp-spinner"><span>ANALYZING</span></div>
+      <p class="loading-line" id="loading-line">Reading your resume…</p>
+      <p class="loading-sub">Running 8 analysis passes — extraction, quality, goal match, ATS, errors, gaps, recommendations, and final report.</p>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section class="screen" id="screen-report">
+    <div class="report-shell">
+
+      <nav class="folder-tabs" id="folder-tabs">
+        <button class="tab active" data-panel="panel-overview">Overview</button>
+        <button class="tab" data-panel="panel-sections">Sections</button>
+        <button class="tab" data-panel="panel-goal">Goal Match</button>
+        <button class="tab" data-panel="panel-ats">ATS</button>
+        <button class="tab" data-panel="panel-errors">Errors</button>
+        <button class="tab" data-panel="panel-improve">Improve</button>
+        <button class="tab" data-panel="panel-rewrites">Rewrites</button>
+      </nav>
+
+      <div class="report-body" id="report-body">
+        <!-- panels injected by script.js -->
+      </div>
+    </div>
+
+    <div class="report-footer">
+      <button class="btn-ghost" id="new-analysis">Start a new analysis</button>
+      <button class="btn-ghost" id="print-report">Print / Save as PDF</button>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="privacy-dialog">
+  <h3>What happens to your resume</h3>
+  <ul>
+    <li>Your PDF is read in-memory to extract text, then discarded — never written to disk.</li>
+    <li>Extracted text is sent only to the AI analysis pipeline for this one request.</li>
+    <li>No resume content is stored in a database or used to train any model.</li>
+    <li>Only your uploaded file is analyzed — nothing is shared with third parties.</li>
+  </ul>
+  <button class="btn-primary" id="close-privacy">Got it</button>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
